@@ -2,7 +2,7 @@
 
 [Tiếng Việt](../../2022.md) | English
 
-The English source files are retained for comparison with the primary Vietnamese translation.
+The English source files are retained unchanged as the historical 2022 reference. The primary Vietnamese lessons were technically reviewed and updated on 19 August 2026, so they intentionally differ where the original workflow is outdated or inaccurate.
 
 - [Day 1 — Introduction](days/day01.md)
 - [Day 2 — Responsibilities of a DevOps Engineer](days/day02.md)

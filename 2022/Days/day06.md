@@ -50,6 +50,17 @@ Văn hóa học hỏi là một phần quan trọng của DevOps, và ngay cả 
 
 Chúng ta cũng sẽ có thêm một số câu chuyện khác về cách DevOps giúp thay đổi các doanh nghiệp rất thành công.
 
+## Cách đọc case study cũ trong năm 2026
+
+Các câu chuyện Amazon, Netflix và Etsy vẫn có giá trị về small batch, automation, ownership và learning culture, nhưng chúng là **case study lịch sử**, không phải reference architecture để sao chép nguyên xi.
+
+Khi áp dụng, hãy tách nguyên tắc khỏi implementation cụ thể:
+
+- Học cách giảm batch size và rút ngắn feedback loop; không cần sao chép microservices hoặc toolchain của công ty khác.
+- Tăng ownership nhưng không đẩy toàn bộ cognitive load xuống application team; Platform Engineering có thể cung cấp golden path và guardrail.
+- Dùng blameless learning để cải tiến hệ thống, nhưng vẫn phải có accountability, follow-up action và theo dõi risk.
+- Đánh giá kết quả bằng throughput, stability, reliability, security, cost và developer experience.
+
 ## Tài liệu tham khảo
 
 - [How Netflix Thinks of DevOps](https://www.youtube.com/watch?v=UTKIT6STSVM)
@@ -62,7 +73,7 @@ Chúng ta cũng sẽ có thêm một số câu chuyện khác về cách DevOps 
 
 ## Tóm tắt những ngày đầu tiên của chúng ta khi tìm hiểu về DevOps
 
-- DevOps là sự kết hợp giữa Phát triển (Dev) và Vận hành (Ops) cho phép một nhóm duy nhất quản lý toàn bộ vòng đời phát triển ứng dụng bao gồm Phát triển, Kiểm thử, Triển khai, Vận hành.
+- DevOps kết nối Development, Operations, QA, Security và các bên liên quan quanh shared outcome; điều này không bắt buộc mọi tổ chức phải gom tất cả mọi người vào một team duy nhất.
 - Trọng tâm và mục đích chính của DevOps là rút ngắn vòng đời phát triển trong khi thường xuyên cung cấp các tính năng, bản sửa lỗi, chức năng phù hợp và liên quan chặt chẽ tới mục tiêu kinh doanh.
 - DevOps là một cách tiếp cận cho quá trình phát triển phần mềm, qua đó phần mềm có thể được phân phối và phát triển một cách đáng tin cậy và nhanh chóng. Đôi khi còn được nhắc tới với các khái niệm như Phát triển, Kiểm thử, Triển khai, Giám sát (liên tục).
 

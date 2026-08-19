@@ -47,11 +47,24 @@ Một chủ đề khác mà chúng ta sẽ đề cập trong tuần đầu tiên
 
 DevOps và Agile được áp dụng rộng rãi cùng với nhau giúp ứng dụng của bạn được phân phối liên tục.
 
-Điểm mấu chốt của tư duy, văn hoá DevOps là thu hẹp, chia nhỏ quy trình phát triển phần mềm có thể kéo dài nhiều năm thành các bản phát hành nhỏ hơn và thường xuyên hơn. Một điểm quan trọng khác cần hiểu ở đây là trách nhiệm của một kỹ sư DevOps trong việc thu hẹp khoảng cách giữa các nhóm đã được đề cập: nhóm phát triển, nhóm vận hành, nhóm quản lý chất lượng.
+Điểm mấu chốt của tư duy và văn hoá DevOps là chia thay đổi thành các batch nhỏ, nhận feedback sớm và release thường xuyên mà vẫn giữ được độ tin cậy. Trách nhiệm không nên bị chuyển sang một "DevOps team" đứng giữa các silo; các nhóm phát triển, vận hành, QA, security và platform cần có trách nhiệm chung đối với kết quả của sản phẩm.
 
-Từ góc độ DevOps, **Phát triển, Kiểm thử và Triển khai** đều liên quan tới nhóm DevOps.
+Từ góc độ DevOps, **Development, Testing, Security, Deployment và Operations** là một dòng chảy có feedback liên tục, không phải các giai đoạn bàn giao tách biệt.
 
-Cuối cùng, **Tự động hoá** cũng phải được triển khai để các công việc đạt hiệu quả cao nhất.
+**Automation** giúp quy trình lặp lại trở nên nhất quán và an toàn hơn, nhưng không nên tự động hoá mù quáng một quy trình đang sai hoặc quá phức tạp.
+
+## DevOps năm 2026
+
+Nền tảng của DevOps vẫn là culture, collaboration, fast feedback, automation và continuous improvement. Hệ sinh thái hiện đại còn nhấn mạnh:
+
+- **DevSecOps và software supply-chain security:** security được tích hợp trong quy trình, không đợi đến cuối release.
+- **Platform Engineering:** xây dựng internal developer platform như một product, cung cấp golden path tự phục vụ thay vì tạo một ticket queue mới.
+- **SRE và reliability:** dùng SLI/SLO, error budget và incident learning để cân bằng delivery với độ tin cậy.
+- **Cloud Native và Kubernetes:** Kubernetes đã là nền tảng production phổ biến; không phải mọi workload đều cần Kubernetes, nhưng container, declarative configuration và reconciliation là các khái niệm quan trọng.
+- **Observability:** traces, metrics và logs ngày càng được instrument theo chuẩn vendor-neutral như OpenTelemetry.
+- **AI-assisted development:** AI có thể tăng tốc một quy trình tốt hoặc khuếch đại điểm yếu của một quy trình kém; output vẫn cần review, test, security check và provenance.
+
+DORA hiện đo software delivery performance bằng năm metric: change lead time, deployment frequency, failed deployment recovery time, change fail rate và deployment rework rate. Mục tiêu là cả throughput lẫn stability, không phải release nhanh bằng mọi giá.
 
 ## Tài liệu tham khảo
 
@@ -63,5 +76,9 @@ Bạn nên xem tất cả các video bên dưới và hy vọng bạn có thể 
 - [What is DevOps? Easy Way](https://www.youtube.com/watch?v=_Gpe1Zn-1fE&t=43s)
 - [DevOps roadmap 2022 | Success Roadmap 2022](https://www.youtube.com/watch?v=7l_n97Mt0ko)
 - [From Zero to DevOps Engineer - DevOps Roadmap for YOUR specific background](https://www.youtube.com/watch?v=G_nVMUtaqCk)
+- [DORA - Software delivery performance metrics](https://dora.dev/guides/dora-metrics/)
+- [DORA - Platform Engineering](https://dora.dev/capabilities/platform-engineering/)
+- [CNCF Annual Cloud Native Survey 2025](https://www.cncf.io/reports/the-cncf-annual-cloud-native-survey/)
+- [What is OpenTelemetry?](https://opentelemetry.io/docs/what-is-opentelemetry/)
 
 Nếu bạn đã đi được tới đây, bạn chắc hẳn đã biết rõ liệu đây có phải là hành trình bạn muốn theo đuổi hay không. Hẹn gặp lại vào [Ngày 2](day02.md).

@@ -1,113 +1,163 @@
 ---
-title: '#90DaysOfDevOps - Thiết lập môi trường DevOps cho Go & Hello World - Ngày 8'
+title: '#90DaysOfDevOps - Thiết lập môi trường Go hiện đại & Hello World - Ngày 8'
 published: false
-description: 90DaysOfDevOps - Thiết lập môi trường DevOps cho Go & Hello World
-tags: 'devops, 90daysofdevops, learning'
+description: 90DaysOfDevOps - Cài đặt Go, Go Modules và Hello World
+tags: 'devops, 90daysofdevops, learning, go'
 cover_image: null
 canonical_url: null
 id: 1048857
 ---
 
-## Thiết lập môi trường DevOps cho Go & Hello World
+## Thiết lập môi trường Go & Hello World
 
-Trước khi tìm hiểu một số nguyên tắc cơ bản của Go, chúng ta nên cài đặt Go và làm điều mà mọi tiết học đầu tiên của môn "Lập trình 101" có - ứng dụng Hello World. Để cài đặt Go trên máy trạm của bạn, tôi sẽ cố gắng ghi lại toàn bộ quá trình bằng hình ảnh để mọi người có thể theo dõi.
+> **Cập nhật ngày 19/08/2026:** Go 1.26.6 là bản stable mới nhất. Bài thực hành này dùng **Go Modules**, không dùng cấu trúc `GOPATH/src/pkg/bin` cũ của bản 2022.
 
-Trước hết, hãy truy cập vào [go.dev/dl](https://go.dev/dl/) và chúng ta sẽ có một số tùy chọn có sẵn để tải xuống.
+### 1. Cài đặt Go
 
-![](Images/Day8_Go1.png)
+Tải bản stable phù hợp với hệ điều hành và kiến trúc CPU từ trang chính thức:
 
+- [Download and install Go](https://go.dev/doc/install)
+- [Go downloads](https://go.dev/dl/)
+- [Go release history](https://go.dev/doc/devel/release)
 
-Nếu bạn đã đi đến ngày hôm nay, tôi nghĩ rằng bạn đã biết máy của mình đang chạy hệ điều hành nào. Hãy chọn bản tải xuống thích hợp và sau đó chúng ta có thể bắt đầu cài đặt. **_(Tôi sẽ sử dụng phiên bản mới nhất tại thời điểm viết bài, nhưng khi bạn đọc bài này, các phiên bản mới hơn có thể đã được phát hành)_**
+Sau khi cài đặt, mở terminal hoặc PowerShell mới và kiểm tra:
 
-![](Images/Day8_Go2.png)
-
-Lưu ý rằng nếu bạn đã cài đặt một phiên bản cũ của Go, bạn sẽ phải gỡ bỏ phiên bản đó trước khi cài đặt; việc này được tích hợp trong trình cài đặt của Windows.
-
-Sau khi hoàn tất, chúng ta sử dụng một dấu nhắc lệnh(command prompt)/terminal để kiểm tra xem chúng ta đã cài đặt Go thành công hay chưa. Nếu bạn không nhận được output như ở bên dưới thì Go chưa được cài đặt và bạn sẽ cần phải kiểm tra lại các bước thực hiện của mình.
-
-`go version`
-
-![](Images/Day8_Go3.png)
-
-Tiếp theo, chúng ta sẽ kiểm tra môi trường cho Go để đảm bảo các việc các thư mục làm việc được cấu hình chính xác. Như bạn có thể thấy bên dưới, chúng ta cần đảm bảo rằng những thư mục sau có trên hệ thống của mình.
-
-![](Images/Day8_Go4.png)
-
-Bạn đã kiểm tra chưa? Bạn có đang theo kịp không? Bạn có thể sẽ nhận được một lỗi giống như dưới đây khi bạn thử và cố gắng điều hướng đến đó.
-
-![](Images/Day8_Go5.png)
-
-Được rồi, hãy tạo thư mục đó bằng cách sử dụng lệnh mkdir trong PowerShell terminal. Chúng ta cũng cần tạo 3 thư mục trong thư mục Go như bạn sẽ thấy bên dưới.
-
-![](Images/Day8_Go6.png)
-
-Sau khi chúng ta cài đặt Go và có các thư mục sẵn sàng cho Go hoạt động, chúng ta cần một môi trường phát triển tích hợp (IDE). Có rất nhiều lựa chọn mà bạn có thể sử dụng nhưng phổ biến nhất và IDE mà tôi sử dụng là Visual Studio Code hoặc Code. Bạn có thể tìm hiểu thêm về các IDEs tại [đây](https://www.youtube.com/watch?v=vUn5akOlFXQ).
-
-Nếu bạn chưa tải xuống và cài đặt VSCode trên máy trạm của mình thì bạn có thể thực hiện việc này bằng cách vào [đây](https://code.visualstudio.com/download). Như bạn có thể thấy bên dưới, bạn có các lựa chọn cho các hệ điều hành khác nhau.
-
-![](Images/Day8_Go7.png)
-
-Tương tự như với việc cài đặt Go, chúng ta sẽ tải xuống và cài đặt và giữ nguyên các giá trị mặc định. Sau khi hoàn tất, bạn có thể mở VSCode, chọn Open File và điều hướng đến thư mục Go mà chúng ta đã tạo ở trên.
-
-![](Images/Day8_Go8.png)
-
-Bạn có thể nhận được một cửa sổ hỏi về việc tin tưởng tác giả của thư mục, hãy đọc nó nếu bạn muốn, nhấn Có và tin tưởng các tác giả (Tôi không chịu trách nhiệm sau này nếu bạn bắt đầu mở những thứ bạn không tin tưởng!)
-
-Bây giờ bạn sẽ thấy ba thư mục chúng ta cũng đã tạo trước đó và những gì chúng ta muốn làm bây giờ là nhấp chuột phải vào thư mục src và tạo một thư mục mới có tên là `Hello`
-
-![](Images/Day8_Go9.png)
-
-Cho tới lúc này, mọi thứ khác dễ dàng đúng không? Bây giờ chúng ta sẽ tạo chương trình Go đầu tiên của mình mà không hiểu bất cứ thứ gì trong giai đoạn tiếp theo.
-
-Tiếp theo, tạo một tệp có tên là `main.go` trong thư mục `Hello`. Ngay sau khi bạn nhấn Enter tại file main.go, bạn sẽ được hỏi xem bạn có muốn cài đặt extension cho Go cũng như các package mới hay không. Bạn cũng có thể kiểm tra xem thư mục pkg mà chúng ta đã tạo đã có một số package mới hay chưa.
-
-![](Images/Day8_Go10.png)
-
-Bây giờ, hãy bắt đầu ứng dụng Hello World, sao chép mã sau vào tệp main.go mới của bạn và lưu lại.
-
+```bash
+go version
+go env GOROOT GOPATH GOMODCACHE GOCACHE GOBIN
 ```
+
+Kết quả của `go version` sẽ phụ thuộc vào hệ điều hành và CPU, ví dụ:
+
+```text
+go version go1.26.6 darwin/arm64
+```
+
+Không cần tự tạo các thư mục `src`, `pkg` và `bin`. Trong module mode, project có thể nằm ở bất kỳ thư mục nào mà bạn có quyền ghi.
+
+### 2. Chọn editor
+
+Bạn có thể dùng bất kỳ editor nào. Các lựa chọn phổ biến gồm:
+
+- Visual Studio Code với extension **Go** chính thức; extension sử dụng `gopls` cho code completion, navigation và diagnostics.
+- GoLand.
+- Vim/Neovim với LSP dùng `gopls`.
+
+Với VS Code, cài extension có publisher là **Go Team at Google**. Khi extension đề nghị cài các tool như `gopls` hoặc Delve, hãy xem lại danh sách rồi chấp nhận.
+
+Tài liệu: [Editors and IDEs for Go](https://go.dev/wiki/IDEsAndTextEditorPlugins).
+
+### 3. Tạo Go module đầu tiên
+
+Tạo project ở một thư mục bạn dùng cho source code:
+
+```bash
+mkdir hello
+cd hello
+go mod init example.com/hello
+```
+
+Lệnh `go mod init` tạo file `go.mod`. File này khai báo module path, phiên bản Go tối thiểu và sau này sẽ ghi nhận các dependency của project.
+
+Tạo file `main.go` với nội dung sau:
+
+```go
 package main
 
 import "fmt"
 
 func main() {
-    fmt.Println("Hello #90DaysOfDevOps")
+	fmt.Println("Hello #90DaysOfDevOps")
 }
 ```
 
-Bây giờ có thể chúng ta chưa hiểu tất cả những điều ở trên, nhưng chúng ta sẽ đề cập nhiều hơn về function, package và các chủ đề khác trong những ngày tiếp theo. Trở lại terminal và thư mục Hello, chúng ta hãy dùng lệnh bên dưới để kiểm tra liệu ứng dụng có chạy đúng hay không.
+Bạn có thể đối chiếu với [example hoàn chỉnh trong repository](Go/hello-2026/main.go). Directive `go` trong `go.mod` của example thể hiện **minimum Go version** mà module yêu cầu; nó không bắt buộc phải trùng với toolchain stable mới nhất.
 
-```
-go run main.go
-```
-
-![](Images/Day8_Go11.png)
-
-Tuy nhiên, không chỉ dừng lại tại đây, nếu chúng ta muốn chạy chương trình của mình trên các máy Windows khác thì sao? Chúng ta có thể xây dựng một tệp thực thi nhị phân bằng câu lệnh dưới đây
-
-```
-go build main.go
-```
-
-![](Images/Day8_Go12.png)
-
-Nếu chúng ta chạy tệp đó tại một máy khác, kết quả vẫn sẽ giống như vậy:
+Format code và chạy chương trình:
 
 ```bash
-$ ./main.exe
+gofmt -w .
+go run .
+```
+
+Kết quả:
+
+```text
 Hello #90DaysOfDevOps
 ```
 
-## Tài liệu tham khảo
+Dùng `go run .` thay vì chỉ liệt kê `main.go` là thói quen tốt: dấu `.` yêu cầu Go chạy toàn bộ package trong thư mục hiện tại, bao gồm cả các file `.go` khác khi project lớn dần.
 
-- [StackOverflow 2021 Developer Survey](https://insights.stackoverflow.com/survey/2021)
-- [Why we are choosing Golang to learn](https://www.youtube.com/watch?v=7pLqIIAqZD4&t=9s)
-- [Jake Wright - Learn Go in 12 minutes](https://www.youtube.com/watch?v=C8LgvuEBraI&t=312s)
-- [Techworld with Nana - Golang full course - 3 hours 24 mins](https://www.youtube.com/watch?v=yyUHQIec83I)
-- [**NOT FREE** Nigel Poulton Pluralsight - Go Fundamentals - 3 hours 26 mins](https://www.pluralsight.com/courses/go-fundamentals)
-- [FreeCodeCamp - Learn Go Programming - Golang Tutorial for Beginners](https://www.youtube.com/watch?v=YS4e4q9oBaU&t=1025s)
-- [Hitesh Choudhary - Complete playlist](https://www.youtube.com/playlist?list=PLRAV69dS1uWSR89FRQGZ6q9BR2b44Tr9N)
+### 4. Kiểm tra và build
 
-Hẹn gặp lại vào [ngày 9](day09.md).
+```bash
+go test ./...
+go vet ./...
+go build -o hello .
+```
 
+- `go test ./...` chạy test của tất cả package trong module.
+- `go vet ./...` tìm các lỗi đáng ngờ mà compiler vẫn có thể chấp nhận.
+- `go build -o hello .` tạo executable cho hệ điều hành và CPU hiện tại.
+
+Chạy executable trên macOS/Linux:
+
+```bash
+./hello
+```
+
+Trên Windows PowerShell, hãy build và chạy như sau:
+
+```powershell
+go build -o hello.exe .
+.\hello.exe
+```
+
+Executable được build cho một OS/architecture không mặc nhiên chạy được trên OS/architecture khác. Muốn cross-compile, bạn phải chỉ định `GOOS` và `GOARCH`, ví dụ từ macOS/Linux:
+
+```bash
+GOOS=windows GOARCH=amd64 go build -o hello.exe .
+```
+
+### 5. Security check cơ bản
+
+Khi project bắt đầu có dependency, cài và chạy `govulncheck`:
+
+```bash
+go install golang.org/x/vuln/cmd/govulncheck@latest
+govulncheck ./...
+```
+
+`govulncheck` dùng Go Vulnerability Database và phân tích các function mà code thực sự có thể gọi, giúp giảm cảnh báo không liên quan.
+
+## Ảnh minh hoạ của bản 2022
+
+<details>
+<summary>Mở các screenshot gốc</summary>
+
+> Các ảnh dưới đây mô tả workflow dựa trên `GOPATH` cũ. Chúng được giữ lại để đối chiếu lịch sử, không phải quy trình khuyến nghị cho project mới.
+
+![](Images/Day8_Go1.png)
+![](Images/Day8_Go2.png)
+![](Images/Day8_Go3.png)
+![](Images/Day8_Go4.png)
+![](Images/Day8_Go5.png)
+![](Images/Day8_Go6.png)
+![](Images/Day8_Go7.png)
+![](Images/Day8_Go8.png)
+![](Images/Day8_Go9.png)
+![](Images/Day8_Go10.png)
+![](Images/Day8_Go11.png)
+![](Images/Day8_Go12.png)
 ![](Images/Day8_Go13.png)
+
+</details>
+
+## Tài liệu tham khảo hiện hành
+
+- [Tutorial: Get started with Go](https://go.dev/doc/tutorial/getting-started)
+- [How to Write Go Code](https://go.dev/doc/code)
+- [Go Modules Reference](https://go.dev/ref/mod)
+- [Security Best Practices for Go Developers](https://go.dev/doc/security/best-practices)
+
+Hẹn gặp lại vào [Ngày 9](day09.md).

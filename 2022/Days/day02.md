@@ -23,19 +23,19 @@ Tất cả bắt đầu với ứng dụng! Bạn sẽ biết rõ rằng, khi n�
 
 Các kỹ sư phát triển tạo ra các ứng dụng bằng nhiều công nghệ khác nhau, chúng ta sẽ đề cập tới điều này sau. Để phát triển ứng dụng, các kỹ sư phát triển cũng có thể sử dụng nhiều ngôn ngữ lập trình, công cụ xây dựng (build tools), kho mã (code repositories), v.v.
 
-Là một kỹ sư DevOps, bạn không lập trình các ứng dụng nhưng việc hiểu rõ về cách làm việc của một kỹ sư phát triển cũng như các hệ thống, công cụ và quy trình mà họ sử dụng là chìa khoá thành công của bạn.
+Kỹ sư làm công việc DevOps **có thể và thường xuyên viết code**: automation, internal tooling, policy, test, integration hoặc thậm chí application code. Mức độ lập trình phụ thuộc vai trò, nhưng khả năng đọc code và hiểu build/test/runtime là năng lực quan trọng.
 
 Bạn cần biết ứng dụng được cấu hình như thế nào để tương tác với tất cả các dịch vụ hoặc dữ liệu, cũng như đưa ra yêu cầu về cách chúng ta có thể và nên test điều đó.
 
 Ứng dụng cần được triển khai ở đâu đó, để cho đơn giản thì chúng ta sẽ coi đó là một máy chủ. Sau đó, người dùng cuối hoặc khách hàng sẽ truy cập tới ứng dụng thông qua máy chủ được triển khai.
 
-Máy chủ này sẽ chạy ở đâu đó, có thể là on-premise, public cloud hoặc serverless (OK tôi đã đi quá xa, chúng ta sẽ không đề cập tới serverless nhưng đó là lựa chọn mà ngày càng nhiều doanh nghiệp đang sử dụng). Ai đó cần triển khai, cài đặt cấu hình các máy chủ này và chuẩn bị để chúng có thể chạy ứng dụng đã được phát triển. Công việc này có thể sẽ là nhiệm vụ của một kỹ sư DevOps.
+Workload có thể chạy on-premises, trên public cloud, managed container platform, Kubernetes, PaaS, edge hoặc serverless. Với managed service và serverless, cloud provider quản lý nhiều phần của server hơn, nhưng team vẫn chịu trách nhiệm về configuration, identity, data, observability, cost và reliability của application.
 
 Các máy chủ chạy một hệ điều hành và để đơn giản thì chúng ta sẽ coi đó là Linux, vì thế chúng ta sẽ có nguyên một phần hoặc một tuần để bạn có được kiến thức nền tảng về phần này.
 
 Chúng ta cũng nên có kiến thức về mạng và cấu hình mạng vì có thể các máy chủ cần giao tiếp với nhau hoặc với các thành phần khác trong mạng và môi trường của nó. Đôi khi đây cũng sẽ là trách nhiệm của một kỹ sư DevOps. Chúng ta sẽ đi vào chi tiết trong các phần riêng về DNS, DHCP, cân bằng tải, v.v.
 
-## Quý ông/quý bà biết tuốt
+## Không cần biết tất cả
 
 Bạn không cần phải là một chuyên gia về mạng hoặc cơ sở hạ tầng nhưng bạn cần có kiến thức nền tảng về cách triển khai các thành phần của hệ thống và giúp chúng có thể kết nối với nhau. Cũng giống như vậy, bạn không cần là một kỹ sư phát triển nhưng cần có kiến thức cơ bản về ngôn ngữ lập trình. Bạn hoàn toàn có thể bắt đầu với tư cách là một chuyên gia trong lĩnh vực nào đó và sử dụng nó như một bước đệm tốt để bạn có thể làm quen với các lĩnh vực còn lại.
 
@@ -47,13 +47,30 @@ Chúng ta đã nhắc tới máy chủ khá nhiều nhưng có khả năng là �
 
 Ở một mặt, chúng ta có các kỹ sư phát triển để tạo ra các tính năng và sửa lỗi cho ứng dụng.
 
-Mặt khác, chúng ta có một các môi trường, cơ sở hạ tầng hoặc máy chủ được cấu hình và quản lý để chạy ứng dụng này và giao tiếp với tất cả các dịch vụ mà ứng dụng cần.
+Mặt khác, chúng ta có các environment và infrastructure được cấu hình, vận hành để chạy application và kết nối với các service mà application cần.
 
 Câu hỏi lớn là làm thế nào để chúng ta đưa những tính năng và bản sửa lỗi đó vào ứng dụng của mình và cung cấp cho những người dùng cuối?
 
 Làm cách nào để chúng ta phát hành phiên bản mới của ứng dụng? Đây là một trong những nhiệm vụ chính của kỹ sư DevOps và điều quan trọng ở đây là không chỉ tìm ra cách thực hiện điều này một lần mà chúng ta cần thực hiện việc này liên tục theo một cách tự động, hiệu quả mà vẫn bao gồm quá trình kiểm thử!
 
-Chúng ta sẽ kết thúc ngày thứ 2 tại đây. mong rằng đây là một bài viết hữu ích. Trong vài ngày tới, chúng ta sẽ đi sâu hơn vào một số lĩnh vực khác của DevOps. Sau đó, chúng ta sẽ tìm hiểu kỹ về các công cụ, quy trình cũng như lợi ích của chúng.
+Chúng ta sẽ kết thúc Ngày 2 tại đây. Mong rằng đây là một bài viết hữu ích. Trong vài ngày tới, chúng ta sẽ đi sâu hơn vào một số lĩnh vực khác của DevOps. Sau đó, chúng ta sẽ tìm hiểu kỹ về các công cụ, quy trình cũng như lợi ích của chúng.
+
+## Vai trò phổ biến năm 2026
+
+"DevOps Engineer" không có một job description chuẩn cho mọi công ty. Cùng một hệ năng lực có thể xuất hiện trong các vai trò Software Engineer, SRE, Platform Engineer, Cloud Engineer, Infrastructure Engineer, Release Engineer hoặc DevSecOps Engineer.
+
+Các năng lực chung thường gồm:
+
+- Version control, code review và software delivery flow.
+- Linux, networking, identity và cloud fundamentals.
+- CI/CD, test automation và artifact management.
+- Infrastructure as Code và configuration/policy as code.
+- Containers; Kubernetes khi bài toán thực sự cần orchestration.
+- Observability, SLO, incident response và post-incident learning.
+- Security của code, dependency, build pipeline, secret và runtime.
+- Cost awareness/FinOps và khả năng làm việc cross-functional.
+
+Không ai cần trở thành chuyên gia ở tất cả các mảng. Mô hình học hợp lý là có nền tảng rộng và một hoặc hai lĩnh vực chuyên sâu, đồng thời biết khi nào cần phối hợp với chuyên gia khác.
 
 ## Tài liệu tham khảo
 

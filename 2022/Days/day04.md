@@ -71,20 +71,26 @@ DevOps sử dụng các công cụ để giao tiếp nhóm, phát triển phần
 Kết hợp Agile và DevOps sẽ mang lại những lợi ích sau:
 
 - Quản lý linh hoạt và công nghệ mạnh mẽ.
-- Phương pháp Agile giúp các nhóm DevOps giao tiếp, trao đổi về các ưu tiên một các hiệu quả hơn.
+- Phương pháp Agile giúp các team giao tiếp và trao đổi về các ưu tiên hiệu quả hơn.
 - Yêu cầu triển khai nhanh chóng và thường xuyên của bạn hợp lý hoá cho các chi phí phát sinh từ quá trình tự động hóa.
 - Nó giúp làm tốt hơn: quá trình giao tiếp, hợp tác của các nhóm sử dụng Agile, tăng động lực cho nhóm và giúp giảm tỷ lệ nghỉ việc.
 - Kết quả là bạn có một sản phẩm với chất lượng tốt hơn.
 
-Agile cho bạn quay lại các quá trình phát triển sản phẩm trước đó để sửa lỗi và tránh khỏi việc mắc quá nhiều nợ kỹ thuật (technical debt). Để áp dụng Agile và DevOps đồng cùng lúc, chúng ta cần thực hiện 7 bước sau:
+Agile cho phép team xem lại quyết định, nhận feedback và quản lý technical debt theo từng increment. Không có bộ "7 bước" bắt buộc cho mọi tổ chức; thay vào đó, hãy áp dụng các nguyên tắc sau theo bối cảnh:
 
-1. Tích hợp các nhóm phát triển và vận hành.
-2. Tạo các nhóm xây dựng và điều hành và thảo luận tất cả các vấn đề liên quan tới phát triển, vận hành cần được thảo luận bởi toàn bộ nhóm DevOps.
-3. Thay đổi cách tiếp cận với các sprints, đánh giá các nhiệm vụ DevOps có cùng mức độ ưu tiên với các nhiệm vụ phát triển. Khuyến khích các nhóm phát triển và vận hành trao đổi ý kiến về quy trình làm việc của nhóm còn lại và thảo luận các vấn đề có thể xảy ra.
-4. QA có mặt trong tất cả các quy trình phát triển.
-5. Chọn các công cụ phù hợp.
-6. Tự động hoá mọi thứ mà bạn có thể.
-7. Do lường và kiểm soát các bản phân phối bằng cách đánh số dễ hiểu.
+1. Tổ chức team cross-functional quanh product/service outcome, với ownership rõ ràng từ development đến production.
+2. Đưa operational, reliability, security và platform work vào cùng backlog thay vì xem chúng là việc phụ.
+3. Chia thay đổi thành batch nhỏ, tích hợp thường xuyên và giảm thời gian chờ feedback.
+4. Xây dựng quality và security trong workflow; QA và Security không chỉ là cổng kiểm tra cuối cùng.
+5. Chọn tool sau khi hiểu constraint và flow; tool không thay thế được thay đổi tổ chức.
+6. Tự động hoá các quy trình lặp lại, ổn định và có giá trị; đơn giản hoá quy trình trước khi tự động hoá.
+7. Đo outcome bằng DORA metrics, reliability/SLO, product metric và developer experience; không chỉ đếm output như số ticket hoặc số deployment.
+
+## Agile, Platform Engineering và AI năm 2026
+
+Platform Engineering có thể giảm cognitive load bằng golden path và self-service, nhưng platform phải được quản lý như một product: có user research, feedback, adoption metric và khả năng từ chối các abstraction không mang lại giá trị.
+
+DORA 2025 nhận thấy AI là một amplifier: nó khuếch đại cả điểm mạnh và điểm yếu của hệ thống tổ chức. Vì vậy, thêm AI coding tool không thay thế được test, code review, security, product discovery hay quyền sở hữu rõ ràng.
 
 Còn ý kiến của bạn thì sao? Bạn có quan điểm khác? Tôi muốn nghe ý kiến từ các kỹ sư phát triển, vận hành, QA hoặc bất kỳ ai hiểu rõ hơn về Agile và DevOps. Rất mong có nhận xét và phản hồi của các bạn về vấn đề này?
 
@@ -97,5 +103,7 @@ Lời khuyên của tôi là hãy xem tất cả những tài liệu bên dướ
 - [DevOps for Developers – Day in the Life: DevOps Engineer in 2021](https://www.youtube.com/watch?v=2JymM0YoqGA)
 - [3 Things I wish I knew as a DevOps Engineer](https://www.youtube.com/watch?v=udRNM7YRdY4)
 - [How to become a DevOps Engineer feat. Shawn Powers](https://www.youtube.com/watch?v=kDQMjAQNvY4)
+- [DORA - State of AI-assisted Software Development 2025](https://dora.dev/research/2025/dora-report/)
+- [DORA - Platform Engineering](https://dora.dev/capabilities/platform-engineering/)
 
 Nếu bạn đã đi được tới đây, bạn chắc hẳn đã biết rõ liệu đây có phải là hành trình bạn muốn theo đuổi hay không. Hẹn gặp lại vào [Ngày 5](day05.md).

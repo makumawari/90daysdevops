@@ -1,98 +1,176 @@
 ---
-title: '#90DaysOfDevOps - Không gian làm việc của Go - Ngày 10'
+title: '#90DaysOfDevOps - Go Modules, Workspaces, build và run - Ngày 10'
 published: false
-description: 90DaysOfDevOps - The Go Workspace
-tags: 'devops, 90daysofdevops, learning'
+description: 90DaysOfDevOps - Cấu trúc project Go hiện đại và các lệnh Go quan trọng
+tags: 'devops, 90daysofdevops, learning, go'
 cover_image: null
 canonical_url: null
 id: 1048701
 ---
 
-### Không gian làm việc của Go
+## Cấu trúc project Go hiện đại
 
-Vào [Ngày 8](day08.md), chúng ta đã giới thiệu qua về không gian làm việc của Go, khởi động và demo bằng chương trình `Hello #90DaysOfDevOps`. Tuy nhiên cũng nên tìm hiểu kỹ hơn về không gian làm việc Go.
+> **Cập nhật ngày 19/08/2026:** Bản 2022 dùng từ *workspace* để chỉ cây thư mục `GOPATH/src/pkg/bin`. Trong Go hiện đại, project mới dùng **module** với `go.mod`; **workspace** có nghĩa cụ thể hơn là môi trường multi-module được khai báo bằng `go.work`.
 
-Hãy nhớ rằng chúng ta đã chọn các giá trị mặc định khi cài đặt Go và sau đó đã tạo các thư mục Go trong GOPATH mặc định đó nhưng trên thực tế, GOPATH có thể được thay đổi thành bất cứ nơi nào bạn muốn.
+### Module là đơn vị chính
 
-Nếu bạn chạy
+Với project một module, cấu trúc tối thiểu là:
 
+```text
+hello/
+├── go.mod
+└── main.go
 ```
-echo $GOPATH
+
+Tạo cấu trúc này bằng:
+
+```bash
+mkdir hello
+cd hello
+go mod init example.com/hello
 ```
 
-Đầu ra sẽ tương tự như thế này (tên người dùng có thể sẽ khác):
+Module path `example.com/hello` phù hợp cho bài học local. Với code sẽ publish, module path thường khớp với vị trí repository, ví dụ `github.com/your-name/hello`.
 
+Khi source code import dependency, hãy chạy:
+
+```bash
+go mod tidy
 ```
-/home/michael/projects/go
+
+`go mod tidy` bổ sung dependency còn thiếu, loại requirement không còn dùng và cập nhật `go.sum` khi cần. Hãy commit `go.mod` và `go.sum` vào Git.
+
+### `GOPATH` vẫn tồn tại, nhưng không còn là nơi bắt buộc đặt source code
+
+Kiểm tra các path mà Go đang sử dụng:
+
+```bash
+go env GOROOT GOPATH GOMODCACHE GOCACHE GOBIN
 ```
-Sau đó, chúng ta đã tạo ba thư mục: **src**, **pkg** và **bin**.
+
+- `GOROOT`: nơi cài Go toolchain và standard library.
+- `GOPATH`: mặc định thường là `$HOME/go`; module mode vẫn dùng nó làm giá trị mặc định cho một số cache và binary, nhưng source project có thể nằm ở nơi khác.
+- `GOMODCACHE`: cache source của các module dependency đã download; mặc định thường là `$GOPATH/pkg/mod`.
+- `GOCACHE`: build và test cache của Go.
+- `GOBIN`: nơi `go install` cài executable; nếu không đặt, Go thường dùng `$GOPATH/bin` hoặc `$HOME/go/bin`.
+
+Không chỉnh sửa file trong `GOMODCACHE`: đây là cache do Go quản lý và nội dung dependency thường được đánh dấu read-only.
+
+### Go workspace cho nhiều module
+
+Chỉ cần `go.work` khi bạn muốn phát triển nhiều module local cùng lúc. Ví dụ:
+
+```text
+workspace/
+├── go.work
+├── service-a/
+│   ├── go.mod
+│   └── main.go
+└── shared-lib/
+    ├── go.mod
+    └── library.go
+```
+
+Từ thư mục `workspace`, tạo file `go.work`:
+
+```bash
+go work init ./service-a ./shared-lib
+```
+
+Thêm một module khác:
+
+```bash
+go work use ./another-module
+```
+
+`go.work` cho phép các module dùng code local của nhau mà không phải publish version tạm thời hoặc thêm `replace` chỉ để phát triển local. Project chỉ có một module không cần `go.work`.
+
+## Các lệnh Go quan trọng
+
+### Chạy code
+
+```bash
+go run .
+```
+
+`go run` compile và chạy main package trong vùng tạm thời. Dùng `.` để chọn package trong thư mục hiện tại.
+
+### Build executable
+
+```bash
+go build -o hello .
+```
+
+`go build` compile package và dependency nhưng **không install** kết quả. Với một `main` package, Go ghi executable ra file. Với một non-main package, Go kiểm tra rằng package build được và lưu artifact có thể tái sử dụng trong build cache; nó không đặt executable vào `pkg`.
+
+### Install command
+
+Trong module hiện tại:
+
+```bash
+go install .
+```
+
+Executable được cài vào `GOBIN` hoặc thư mục bin mặc định. Khi cài một tool mà không muốn thay đổi dependency của module hiện tại, chỉ định version:
+
+```bash
+go install golang.org/x/vuln/cmd/govulncheck@latest
+```
+
+Trong Go hiện đại, `go get` được dùng chủ yếu để thêm, nâng hoặc hạ dependency trong `go.mod`; không dùng `go get` thay cho `go install` khi cài CLI tool.
+
+### Test, format và static analysis
+
+```bash
+go test ./...
+gofmt -w .
+go vet ./...
+go mod tidy
+```
+
+Trong CI, bộ lệnh tối thiểu thường gồm test, `go vet`, kiểm tra format và vulnerability scan. Có thể kiểm tra format mà không sửa file bằng:
+
+```bash
+test -z "$(gofmt -l .)"
+```
+
+Lệnh trên dùng shell syntax của macOS/Linux. Trên Windows hoặc trong CI, hãy dùng cách kiểm tra tương đương của shell đang chạy.
+
+### Cross-compilation
+
+Ví dụ build cho Linux/amd64 từ macOS hoặc Linux:
+
+```bash
+GOOS=linux GOARCH=amd64 go build -o hello-linux-amd64 .
+```
+
+Với project dùng cgo hoặc native library, cross-compilation có thể cần C cross-compiler và cấu hình bổ sung; đừng giả định mọi Go project đều cross-compile được chỉ bằng hai environment variable.
+
+## Ảnh minh hoạ của bản 2022
+
+<details>
+<summary>Mở các screenshot GOPATH gốc</summary>
+
+> Các screenshot này phản ánh cách tổ chức GOPATH cũ và được giữ lại để đối chiếu lịch sử.
 
 ![](Images/Day10_Go1.png)
-
-**src** là nơi lưu trữ tất cả các chương trình và dự án Go. Điều này xử lý việc quản lý không gian tên của các gói (packages) cho tất cả các kho lưu trữ (repositories) Go. Ở đây bạn có thể thấy rằng máy trạm của tôi có thư mục Hello cho dự án Hello #90DaysOfDevOps.
-
 ![](Images/Day10_Go2.png)
-
-**pkg** là một tệp lưu trữ của các gói đã hoặc đang được cài đặt trong chương trình. Điều này giúp tăng tốc quá trình biên dịch dựa trên việc các gói được sử dụng có thay đổi hay không.
-
 ![](Images/Day10_Go3.png)
-
-**bin** là nơi lưu trữ tất cả các tệp nhị phân đã được biên dịch.
-
 ![](Images/Day10_Go4.png)
-
-Hello #90DaysOfDevOps không phải là một chương trình phức tạp, đây là một ví dụ về chương trình Go phức tạp hơn được lấy từ một tài nguyên tuyệt vời khác [GoChronicles](https://gochronicles.com/)
-
 ![](Images/Day10_Go5.png)
-
-Bạn cũng có thể đi sâu vào một số chi tiết về lý do và cách tổ chức một dự án Go. Nó cũng đi sâu hơn một chút về các thư mục khác mà chúng ta chưa đề cập đến [GoChronicles](https://gochronicles.com/project-structure/)
-
-### Biên dịch & Chạy mã
-
-Chúng ta cũng đã giới thiệu sơ qua về việc biên dịch mã ở [ngày 9](day09.md), nhưng hãy đi sâu hơn một chút.
-
-Cần phải **biên dịch** mã trước khi chạy mã. Có 3 cách để làm vậy với Go
-
-- go build
-- go install
-- go run
-
-Trước khi đến giai đoạn biên dịch ở trên, chúng ta cần xem xét những gì nhận được sau khi cài đặt Go.
-
-Khi cài đặt Go vào ngày 8, chúng ta đã cài đặt một thứ được gọi là công cụ Go bao gồm một số chương trình cho phép xây dựng và xử lý các tệp mã nguồn Go của mình. Một trong số những công cụ đó là `go`
-
-Điều đáng chú ý là bạn có thể cài đặt thêm các công cụ không có trong bản cài đặt Go tiêu chuẩn.
-
-Nếu bạn mở command prompt và nhập `go`, bạn sẽ thấy nội dung tương tự hình bên dưới, sau đó là phần "Additional Help Topics"; hiện tại chúng ta chưa cần quan tâm đến phần này.
-
 ![](Images/Day10_Go6.png)
-
-Bạn cũng có thể nhớ rằng chúng ta đã sử dụng ít nhất hai công cụ vào ngày 8.
-
 ![](Images/Day10_Go7.png)
-
-Những thứ chúng ta muốn tìm hiểu thêm là build, install and run.
-
 ![](Images/Day10_Go8.png)
-
-- `go run` - Lệnh này biên dịch và chạy gói chính bao gồm các tệp .go được chỉ định trên dòng lệnh. Các file biên dịch được lưu trữ trong một thư mục tạm thời.
-- `go build` - Để biên dịch các gói và phần phụ thuộc trong thư mục hiện tại. Nếu là gói `main`, sẽ đặt tệp thực thi trong thư mục hiện tại, nếu không, tệp thực thi sẽ được đặt trong thư mục `pkg`. `go build` cũng cho phép bạn tạo một tệp thực thi cho bất kỳ nền tảng, hệ điều hành được hỗ trợ bởi của Go.
-- `go install` - Tương tự như go build nhưng sẽ đặt tệp thi hành vào thư mục `bin`
-
-Chúng ta đã chạy qua go build và go run nhưng vui lòng chạy lại chúng ở đây nếu bạn muốn, `go install` như đã nêu ở trên đặt tệp thực thi vào thư mục bin của chúng ta.
-
 ![](Images/Day10_Go9.png)
 
-Hy vọng rằng bạn vừa theo dõi nội dung các ngày qua cùng lúc với xem một trong những video bên dưới. Tôi ghi lại và tóm tắt những thứ này thành ghi chú của bản thân để có thể hiểu được kiến ​​thức nền tảng về Golang. Các tài nguyên dưới đây có thể giúp bạn hiểu rõ hơn về nhiều kiến thức tổng thể khác mà bạn cần khi học Golang, nhưng tôi sẽ chia sẻ một số điều thú vị mà tôi tìm thấy trong hành trình 7 ngày hay 7 giờ của mình.
+</details>
 
-## Tài liệu tham khảo
+## Tài liệu tham khảo hiện hành
 
-- [StackOverflow 2021 Developer Survey](https://insights.stackoverflow.com/survey/2021)
-- [Why we are choosing Golang to learn](https://www.youtube.com/watch?v=7pLqIIAqZD4&t=9s)
-- [Jake Wright - Learn Go in 12 minutes](https://www.youtube.com/watch?v=C8LgvuEBraI&t=312s)
-- [Techworld with Nana - Golang full course - 3 hours 24 mins](https://www.youtube.com/watch?v=yyUHQIec83I)
-- [**NOT FREE** Nigel Poulton Pluralsight - Go Fundamentals - 3 hours 26 mins](https://www.pluralsight.com/courses/go-fundamentals)
-- [FreeCodeCamp - Learn Go Programming - Golang Tutorial for Beginners](https://www.youtube.com/watch?v=YS4e4q9oBaU&t=1025s)
-- [Hitesh Choudhary - Complete playlist](https://www.youtube.com/playlist?list=PLRAV69dS1uWSR89FRQGZ6q9BR2b44Tr9N)
+- [Go Modules Reference](https://go.dev/ref/mod)
+- [Tutorial: Getting started with multi-module workspaces](https://go.dev/doc/tutorial/workspaces)
+- [How to Write Go Code](https://go.dev/doc/code)
+- [`go` command documentation](https://pkg.go.dev/cmd/go)
+- [Organizing a Go module](https://go.dev/doc/modules/layout)
 
 Hẹn gặp lại tại Ngày 11 — sắp ra mắt.

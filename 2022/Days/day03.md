@@ -54,7 +54,7 @@ Cuối cùng thì chúng ta cũng đã xây dựng xong ứng dụng, kiểm th�
 
 Đây chính là quá trình mà các đoạn mã sẽ được triển khai lên các máy chủ của môi trường production và cũng chính là một quá trình cực kỳ thú vị và cũng chính là phần mà chúng ta sẽ đào sâu hơn trong 86 ngày còn lại. 
 
-Các ứng dụng khác nhau đòi hỏi các yêu cầu khác nhau về phần cứng và cấu hình. Đó là khi quản lý cấu hình ứng dụng (Application Configuration Management) và cơ sở hạ tầng ứng dụng dưới dạng mã (Infrastructure as Code) đóng vai trò then chốt trong vòng đời DevOps. Các ứng dụng có thể được đóng gói và chạy trong các containers hoặc chạy trên các máy ảo (VM). Điều này khiến chúng ta cần sử dụng các nền tảng như Kubernetes để điều phối các containers và đảm bảo ứng dụng ở trong trạng thái mong muốn nhằm phục vụ người dùng cuối.
+Các application khác nhau có yêu cầu runtime và configuration khác nhau. Configuration Management và Infrastructure as Code (IaC) giúp mô tả, version và tái tạo environment. Workload có thể chạy trong container, VM, PaaS hoặc serverless. Kubernetes phù hợp khi cần container orchestration và reconciliation ở quy mô phù hợp, nhưng không phải mọi application đều cần Kubernetes.
 
 Chúng ta sẽ tìm hiểu chi tiết về các chủ đề quan trọng này trong vài tuần tới để có kiến thức nền tảng tốt hơn về chúng và khi nào thì nên sử dụng.
 
@@ -72,7 +72,20 @@ Một vài ý kiến đóng góp từ cộng đồng và cụ thể là [@\_edir
 
 > FinOps, viết tắt của Financial Operations, là một phương thức quản lý nhằm nâng cao trách nhiệm chung đối với cơ sở hạ tầng và chi phí điện toán đám mây của một tổ chức.
 
-Đây cũng là thời điểm thích hợp để nói về "Kỹ sư DevOps" được nhắc tới ở trên. Mặc dù có rất nhiều người đang nắm giữ vị trí Kỹ sư DevOps nhưng đó không phải là vị trí duy nhất để áp dụng quy trình DevOps. Quan điểm của tôi khi nói với những người trong cộng đồng là, danh hiệu "kỹ sư DevOps" không nên là mục tiêu cho bất kỳ ai vì bất cứ vị trí nào cũng nên áp dụng các quy trình, văn hoá DevOps được nhắc tới ở đây. DevOps nên được sử dụng ở các vị trí khác ví dụ như kỹ sư/kiến trúc sư Cloud, kỹ sư quản lý ảo hoá, kỹ sư quản lý cơ sở hạ tầng,... Việc sử dụng vị trí "kỹ sư DevOps" ở trên chỉ để làm nổi bật phạm vi mà quy trình được sử dụng bởi bất kỳ vị trí nào ở trên và các vị trí khác.
+DevOps là một hệ năng lực và cách làm việc, không chỉ là tên job. Các vai trò Software Engineer, SRE, Platform Engineer, Cloud Engineer, Security Engineer và Infrastructure Engineer đều có thể áp dụng các nguyên tắc DevOps.
+
+## Vòng đời hiện đại là feedback loop, không phải waterfall mới
+
+Sơ đồ Development → Testing → Integration → Deployment → Monitoring giúp người mới nhìn thấy các hoạt động chính, nhưng team không nên thực hiện chúng như những cổng bàn giao lớn và tách biệt. Workflow hiện đại ưu tiên:
+
+- Thay đổi nhỏ, tích hợp sớm và feedback nhanh.
+- Test, security và policy check được tự động hoá theo rủi ro.
+- Artifact có thể truy ngược về source, dependency và build.
+- IaC, configuration và policy được quản lý bằng version control.
+- Telemetry, user feedback, incident learning và cost feedback quay lại planning.
+- Reliability và security được thiết kế từ đầu, không phải chỉ kiểm tra sau deployment.
+
+Với observability, OpenTelemetry hiện cung cấp specification, API/SDK, semantic conventions và Collector cho traces, metrics và logs mà không khoá vào một backend cụ thể.
 
 ## Tài liệu tham khảo
 
@@ -86,6 +99,8 @@ Lời khuyên của tôi là hãy xem tất cả những tài liệu bên dướ
 - [Continuous Monitoring](https://www.youtube.com/watch?v=Zu53QQuYqJ0)
 - [The Remote Flow](https://www.notion.so/The-Remote-Flow-d90982e77a144f4f990c135f115f41c6)
 - [FinOps Foundation - What is FinOps](https://www.finops.org/introduction/what-is-finops/)
+- [DORA - Monitoring and observability](https://dora.dev/capabilities/monitoring-and-observability/)
+- [What is OpenTelemetry?](https://opentelemetry.io/docs/what-is-opentelemetry/)
 - [**CÓ PHÍ** The Phoenix Project: A Novel About IT, DevOps, and Helping Your Business Win](https://www.amazon.com/Phoenix-Project-DevOps-Helping-Business/dp/1942788290/)
 
 Nếu bạn đã đi được tới đây, bạn chắc hẳn đã biết rõ liệu đây có phải là hành trình bạn muốn theo đuổi hay không. Hẹn gặp lại vào [Ngày 4](day04.md).

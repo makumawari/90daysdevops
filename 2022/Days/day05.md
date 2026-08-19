@@ -32,7 +32,7 @@ Sau khi build xong source code, chúng ta cần chạy test trên bản build m�
 
 ### Phát hành
 
-Sau khi vượt qua các bài kiểm tra, chúng ta sẽ thực hiện quá trình phát hành. Quá trình này có thể không tồn tại phụ thuộc vào loại ứng dụng bạn đang làm việc cùng. Mã nguồn có thể được lưu trữ ở bất kỳ đâu, chẳng hạn như GitHub hoặc kho lưu trữ git, hoặc mã đã được biên dịch hay Docker image đã được lưu giữ trong sổ đăng ký (registry) hoặc kho lưu trữ (repository) và có thể truy cập được từ máy chủ sản xuất trong quá trình triển khai.
+Sau khi vượt qua các quality gate, pipeline tạo một versioned artifact có thể release. Tuỳ loại application, artifact có thể là compiled binary, package hoặc container image và được lưu trong artifact repository/container registry. Nên build một lần, xác minh provenance/signature khi cần và promote cùng artifact qua các environment thay vì build lại cho production.
 
 ### Triển khai
 
@@ -50,32 +50,52 @@ Tất cả đều dẫn đến bước cuối cùng: Monitoring. Monitoring rấ
 
 Sau khi hoàn thành, chúng ta quay lại từ đầu bắt đầu bằng việc lên kế hoạch và lặp lại toàn bộ chu trình.
 
-## Liên tục
+## CI, Continuous Delivery và Continuous Deployment
 
-Nhiều công cụ giúp chúng ta thực hiện quy trình liên tục ở trên với mục tiêu cuối cùng là tự động toàn bộ quy trình. Việc này thường được gọi là Tích hợp liên tục / Phân phối liên tục / Triển khai liên tục hoặc viết tắt là "CI/CD". Chúng ta sẽ có nguyên một tuần trong 90 ngày để tìm hiểu kiến ​​thức cơ bản với một số ví dụ và hướng dẫn.
+> **Hiệu đính tháng 8/2026:** Bản 2022 đã đảo thứ tự Continuous Integration và Continuous Delivery. Ba khái niệm đúng được phân biệt như sau.
 
-### Phân phối liên tục
+### Continuous Integration (CI)
 
-Phân phối liên tục = Kế hoạch > Viết mã > Xây dựng > Kiểm thử
+Developer tích hợp các thay đổi nhỏ vào shared branch thường xuyên. Mỗi thay đổi kích hoạt automated build và các quality check như unit test, lint/static analysis, dependency scan và tạo artifact.
 
-### Tích hợp liên tục
+CI không có nghĩa là code được deploy tự động lên production.
 
-Đây là kết quả của Phân phối liên tục cộng với kết quả của giai đoạn Phát hành. Nếu thất bại thì sẽ quay trở lại Phân phối liên tục, nếu thành công thì chuyển sang giai đoạn Triển khai liên tục.
+### Continuous Delivery
 
-Tích hợp liên tục = Kế hoạch > Viết mã > Xây dựng > Kiểm thử > Phát hành
+Continuous Delivery mở rộng CI để phần mềm luôn ở trạng thái **có thể release an toàn theo yêu cầu**. Pipeline tự động build, test, package và xác minh artifact qua các environment; quyết định release lên production có thể vẫn cần approval của con người hoặc business event.
 
-### Triển khai liên tục
+### Continuous Deployment
 
-Sau khi có bản phát hành thành công từ Tích hợp liên tục, chúng ta sẽ chuyển sang Triển khai liên tục gồm các giai đoạn sau.
+Continuous Deployment đi xa hơn Continuous Delivery: mọi thay đổi vượt qua tất cả automated quality gate sẽ được deploy tự động lên production mà không cần manual approval.
 
-Tích hợp liên tục phát hành thành công = Triển khai liên tục = Triển khai > Vận hành > Giám sát
+Continuous Deployment không phải mục tiêu bắt buộc cho mọi hệ thống. Môi trường có yêu cầu compliance hoặc rủi ro cao có thể chọn Continuous Delivery với approval được kiểm soát và ghi audit log.
 
-Bạn có thể xem ba khái niệm liên tục ở trên là tập hợp đơn giản của các giai đoạn của Vòng đời DevOps.
+### Pipeline hiện đại nên có gì?
 
-Phần cuối cùng này là một chút tóm tắt nội dung của ngày thứ 3 nhưng qua bài viết này, tôi nghĩ rằng mọi thứ trở nên rõ ràng hơn.
+- Reproducible build và artifact bất biến; build một lần, promote cùng artifact qua các environment.
+- Automated test ở nhiều lớp, static analysis và policy/security check phù hợp với rủi ro.
+- Secrets được quản lý ngoài source code và dùng short-lived identity khi nền tảng hỗ trợ.
+- Progressive delivery như canary hoặc blue/green khi cần giảm blast radius.
+- Telemetry và automated verification sau deployment; có khả năng rollback hoặc fix-forward nhanh.
+- Infrastructure và deployment configuration được lưu trong version control; với Kubernetes, GitOps là một lựa chọn phổ biến để reconciliation desired state.
+
+### Đo hiệu quả thay vì chỉ đếm số pipeline
+
+DORA hiện dùng năm software delivery performance metrics:
+
+- Change lead time.
+- Deployment frequency.
+- Failed deployment recovery time.
+- Change fail rate.
+- Deployment rework rate.
+
+Không biến một metric đơn lẻ thành KPI bắt buộc cho mọi team. Hãy xem cả throughput và instability trong bối cảnh của từng service.
 
 ## Tài liệu tham khảo
 
+- [DORA - Continuous delivery](https://dora.dev/capabilities/continuous-delivery/)
+- [DORA - Software delivery performance metrics](https://dora.dev/guides/dora-metrics/)
+- [DORA - Deployment automation](https://dora.dev/capabilities/deployment-automation/)
 - [DevOps for Developers – Software or DevOps Engineer?](https://www.youtube.com/watch?v=a0-uE3rOyeU)
 - [Techworld with Nana -DevOps Roadmap 2022 - How to become a DevOps Engineer? What is DevOps?](https://www.youtube.com/watch?v=9pZ2xmsSDdo&t=125s)
 - [How to become a DevOps Engineer in 2021 - DevOps Roadmap](https://www.youtube.com/watch?v=5pxbp6FyTfk)
