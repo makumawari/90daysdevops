@@ -1,6 +1,6 @@
 # Nguồn kiểm chứng cho bản cập nhật tháng 8/2026
 
-Tài liệu Ngày 1–20 được audit ngày **19/08/2026**. Các thay đổi kỹ thuật dựa trên primary/official documentation sau.
+Tài liệu Ngày 1–30 được audit ngày **19/08/2026**. Các thay đổi kỹ thuật dựa trên primary/official documentation sau.
 
 ## DevOps và software delivery
 
@@ -53,6 +53,29 @@ Tài liệu Ngày 1–20 được audit ngày **19/08/2026**. Các thay đổi k
 - [GNU Bash manual](https://www.gnu.org/software/bash/manual/) — quoting, conditional, arithmetic và shell execution semantics.
 - [ShellCheck](https://www.shellcheck.net/) — static analysis cho shell script.
 - [Zsh documentation](https://zsh.sourceforge.io/Doc/) và [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/latest/) — shell/dotfile configuration hiện hành.
+
+## Networking và Network Automation
+
+- [IPv6 Addressing Architecture — RFC 4291](https://www.rfc-editor.org/info/rfc4291/) — IPv6 address dài 128 bit, có unicast/anycast/multicast và không có broadcast.
+- [IPv6 Neighbor Discovery — RFC 4861](https://www.rfc-editor.org/info/rfc4861) — NDP thay ARP trong IPv6.
+- [HTTP/3 — RFC 9114](https://www.rfc-editor.org/rfc/rfc9114.html) — HTTP/3 chạy trên QUIC thay vì mô hình TCP truyền thống.
+- [TLS 1.3 — RFC 8446](https://www.rfc-editor.org/info/rfc8446/) và [RFC 8996](https://www.rfc-editor.org/info/rfc8996/) — TLS 1.3 hiện hành; TLS 1.0/1.1 đã deprecated.
+- [DNS over HTTPS — RFC 8484](https://www.rfc-editor.org/info/rfc8484/) và [DNS over TLS — RFC 7858](https://www.rfc-editor.org/info/rfc7858/) — encrypted DNS transports.
+- [Ansible Network Automation](https://docs.ansible.com/ansible/latest/network/index.html), [OpenConfig](https://www.openconfig.net/) và [gNMI](https://github.com/openconfig/reference/tree/master/rpc/gnmi) — model/API-driven network automation.
+- [Netmiko documentation](https://ktbyers.github.io/netmiko/) — multi-vendor SSH CLI automation và supported platforms.
+- [Paramiko documentation](https://docs.paramiko.org/) — SSH host-key policy; mặc định reject unknown host key, không dùng `AutoAddPolicy()` cho production automation.
+- [Python `telnetlib`](https://docs.python.org/3/library/telnetlib.html) — deprecated từ Python 3.11 và bị xóa trong Python 3.13.
+- [EVE-NG documentation](https://www.eve-ng.net/index.php/documentation/) — system requirement, client integration và lab platform; network OS image phải có license hợp lệ.
+
+## Cloud và Azure
+
+- [Azure shared responsibility](https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility) — trách nhiệm của provider/customer theo IaaS, PaaS và SaaS.
+- [Azure regions](https://learn.microsoft.com/en-us/azure/reliability/regions-overview) và [Availability Zones](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview) — region, geography, zone isolation và service-specific support.
+- [Azure Resource Manager](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview) và [Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/) — management hierarchy và declarative IaC; Microsoft khuyến nghị Bicep khi chọn giữa Bicep và ARM JSON.
+- [Microsoft Entra ID rename](https://learn.microsoft.com/en-us/entra/fundamentals/new-name) — Azure Active Directory được đổi tên thành Microsoft Entra ID.
+- [Azure RBAC scope](https://learn.microsoft.com/en-us/azure/role-based-access-control/scope-overview) — management group, subscription, resource group và resource; ưu tiên scope nhỏ nhất.
+- [Microsoft Defender for Cloud](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction) — CNAPP, CSPM, workload protection và DevSecOps capability hiện hành.
+- [Azure Policy](https://learn.microsoft.com/en-us/azure/governance/policy/overview) — definition, initiative, assignment, effect và remediation.
 
 ## Phạm vi
 

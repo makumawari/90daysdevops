@@ -1,0 +1,51 @@
+enable
+configure terminal
+
+hostname SW1
+
+aaa new-model
+aaa session-id unique
+aaa authentication login default local
+aaa authorization exec default local none
+vtp mode transparent
+
+int gig0/0
+ no switchport
+ no shut
+ ip address 10.10.88.111 255.255.255.0
+
+lldp run
+
+! Configure a unique local user with `secret` out-of-band before enabling VTY access.
+! Example syntax only: username <name> privilege 15 secret <interactive-secret>
+no ip domain-lookup
+
+ip domain-name 90DaysOfDevOps.net
+ip ssh version 2
+ip scp server enable
+crypto key generate rsa general-keys modulus 3072
+
+! Use authenticated/encrypted SNMPv3 or streaming telemetry; no community string.
+
+logging history debugging
+logging snmp-trap emergencies
+logging snmp-trap alerts
+logging snmp-trap critical
+logging snmp-trap errors
+logging snmp-trap warnings
+logging snmp-trap notifications
+logging snmp-trap informational
+logging snmp-trap debugging
+
+line con 0
+exec-timeout 10 0
+logging synchronous
+
+line vty 0 15
+ exec-timeout 10 0
+ logging synchronous
+ login local
+ transport input ssh
+
+do copy run start
+end
