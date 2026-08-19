@@ -1,6 +1,6 @@
 # Nguồn kiểm chứng cho bản cập nhật tháng 8/2026
 
-Tài liệu Ngày 1–10 được audit ngày **19/08/2026**. Các thay đổi kỹ thuật dựa trên primary/official documentation sau.
+Tài liệu Ngày 1–20 được audit ngày **19/08/2026**. Các thay đổi kỹ thuật dựa trên primary/official documentation sau.
 
 ## DevOps và software delivery
 
@@ -25,6 +25,34 @@ Tài liệu Ngày 1–10 được audit ngày **19/08/2026**. Các thay đổi k
 - [Organizing a Go module](https://go.dev/doc/modules/layout) — cấu trúc module hiện hành.
 - [Go Security Best Practices](https://go.dev/doc/security/best-practices) — test, fuzzing, race detection và `govulncheck`.
 - [`govulncheck`](https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck) — cài bằng `go install ...@latest` và scan bằng `govulncheck ./...`.
+
+## Go application integration
+
+- [X API — Create or Edit Post](https://docs.x.com/x-api/posts/create-post) — endpoint `POST /2/tweets` và OAuth 2.0 access token hiện hành; ví dụ Twitter API v1.1 trong bản 2022 chỉ được giữ để tham khảo lịch sử.
+- [Go specification](https://go.dev/ref/spec) — variable, constant, type, pointer và declaration semantics.
+- [`bufio` package](https://pkg.go.dev/bufio) — buffered input cho CLI thay vì giả định `fmt.Scan` xử lý mọi loại input.
+
+## Ubuntu, Linux và Vagrant
+
+- [Ubuntu release list](https://ubuntu.com/project/docs/release-team/list-of-releases/) — Ubuntu 26.04 LTS phát hành ngày 23/04/2026 và được standard support đến năm 2031; Ubuntu 24.04 LTS vẫn được support.
+- [Ubuntu 26.04 LTS release notes](https://documentation.ubuntu.com/release-notes/26.04/) — requirements, compatibility và support lifespan.
+- [Vagrant Get Started](https://developer.hashicorp.com/vagrant/tutorials/get-started/setup-project) — workflow hiện hành với `bento/ubuntu-24.04`, VirtualBox và Apple Silicon.
+- [Vagrant box architecture](https://developer.hashicorp.com/vagrant/vagrant-cloud/boxes/architecture) — box metadata cho `amd64`/`arm64` từ Vagrant 2.4+.
+- [Filesystem Hierarchy Standard](https://refspecs.linuxfoundation.org/fhs.shtml) — ý nghĩa chuẩn của các directory Linux; sửa mô tả sai rằng `/sbin` là “sudo bin”.
+- [GNU Coreutils manual](https://www.gnu.org/software/coreutils/manual/coreutils.html) — semantics của các file/text command căn bản.
+- [Debian Reference](https://www.debian.org/doc/manuals/debian-reference/) — `apt-key` deprecated và repository key nên được scope bằng `Signed-By`.
+- [Ubuntu package management](https://documentation.ubuntu.com/server/how-to/software/package-management/) — cách dùng APT và quản lý repository.
+- [`lsblk(8)`](https://man7.org/linux/man-pages/man8/lsblk.8.html) và [`fstab(5)`](https://man7.org/linux/man-pages/man5/fstab.5.html) — block device, UUID, mount và persistent mount.
+
+## SSH, Web và shell
+
+- [Ubuntu OpenSSH Server](https://documentation.ubuntu.com/server/how-to/security/openssh-server/) — `openssh-server`, Ed25519, `sshd_config.d`, `ssh-copy-id`, log và FIDO/U2F.
+- [OpenSSH manuals](https://www.openssh.com/manual.html) — client/server configuration và key management.
+- [Apache HTTP Server documentation](https://httpd.apache.org/docs/) — cấu hình web server.
+- [WordPress installation](https://developer.wordpress.org/advanced-administration/before-install/howto-install/) — thay tutorial Ubuntu 18.04 đã lỗi thời trong bản gốc.
+- [GNU Bash manual](https://www.gnu.org/software/bash/manual/) — quoting, conditional, arithmetic và shell execution semantics.
+- [ShellCheck](https://www.shellcheck.net/) — static analysis cho shell script.
+- [Zsh documentation](https://zsh.sourceforge.io/Doc/) và [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/latest/) — shell/dotfile configuration hiện hành.
 
 ## Phạm vi
 

@@ -6,11 +6,11 @@
 
 Đây là bản tiếng Việt của lộ trình **90DaysOfDevOps**, được tổ chức theo từng năm. Tiếng Việt là nội dung chính; bản tiếng Anh gốc được đặt trong thư mục `EN` của từng năm để đối chiếu.
 
-> Bản tiếng Anh phản ánh nội dung năm 2022. Bản tiếng Việt của Ngày 1–10 đã được audit và cập nhật kỹ thuật ngày **19/08/2026**; vì vậy nội dung Việt có thể chủ động khác bản Anh ở các phần đã lỗi thời hoặc không chính xác.
+> Bản tiếng Anh phản ánh nội dung năm 2022. Bản tiếng Việt của Ngày 1–20 đã được audit và cập nhật kỹ thuật ngày **19/08/2026**; vì vậy nội dung Việt có thể chủ động khác bản Anh ở các phần đã lỗi thời hoặc không chính xác.
 
 ## Nội dung
 
-- [Năm 2022 — 10 ngày đầu tiên](2022.md)
+- [Năm 2022 — 20 ngày đầu tiên](2022.md)
 - [English source — 2022](2022/EN/README.md)
 - [Nguồn kiểm chứng cho bản cập nhật 2026](SOURCES-2026.md)
 
